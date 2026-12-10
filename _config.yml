@@ -91,7 +91,7 @@ analytics:
 author:
   name             : "Jhere!"
   avatar           : "/assets/images/avatar.png"
-  bio              : "Ing. en Conectividad y Redes - <br> BlueTeam - CEH - NSE4 - eJPT"
+  bio              : "Ing. en Conectividad y Redes - <br> PurpleTeam - CEH - BTL1 - eJPT"
   location         : #
   email            : #
   linkedin         : "d-soto"
@@ -102,9 +102,9 @@ author:
 #    - label: "Website"
 #      icon: "fas fa-fw fa-link"
 #      url: "https://jheeree.github.io"
-    - label: "Twitter"
+    - label: "X (Twitter)"
       icon: "fab fa-fw fa-twitter-square"
-      url: "https://twitter.com/jheeere"
+      url: "https://x.com/jheeere"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/jheeree"
@@ -114,7 +114,7 @@ author:
     - label: "BlueTeamLabs"
       icon: "fas fa-shield-alt"
       url: "https://blueteamlabs.online/public/user/f85233b1d89c81e0e5d432"
-    - label: "CSIRT CL"
+    - label: "ANCI (CSIRT CL)"
       icon: "fas fa-solid fa-user-shield"
       url: "/csirt-gob"
 
