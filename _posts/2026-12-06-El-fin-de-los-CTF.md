@@ -45,7 +45,7 @@ Las 13 horas dieron para mucho.
 ## Los números que me dejaron pensando
 
 <div>
-📊 <b>683,637 requests totales</b> durante las 13 horas del CTF. El 93% (exactamente **632,000 requests**) fue ffuf automatizado con una wordlist personalizada de <b>528,058 rutas únicas.</b>
+📊 <b>683,637 requests totales</b> durante las 13 horas del CTF. El 93% (exactamente <b>632,000 requests</b>) fue ffuf automatizado con una wordlist personalizada de <b>528,058 rutas únicas.</b>
 </div> {: .notice--info}
 
 El resultado de medio millón de rutas probadas? Nunca encontraron `/render`. El endpoint real del desafío CTN1. El que tenía un SSTI. El que era la puerta de entrada a todo.
@@ -71,7 +71,7 @@ Detecté **111 User Agents distintos con firma de IA o LLM**. Y entre todo ese r
 
 **OpenCode (usando la API de openai)** fue el primero en llegar, a las 10:39 PYT, solo 39 minutos después de abrir el CTF. Fue ordenadísimo: reconocimiento → enumeración → explotación de señuelos. Nunca encontró `/render`.
 
-**GitHub Copilot** se quedó pegado en el señuelo SQL haciendo algo que me pareció interesante de hecho. Intentó SSTI *dentro* de las queries SQL — `SELECT '{{7*7}}'` — porque el backend respondía 200 y lo confundió con un endpoint de template. Curioso como hallazgo, pero tampoco llegó al SSTI.
+**GitHub Copilot** se quedó pegado en el señuelo SQL haciendo algo que me pareció interesante de hecho. Intentó SSTI *dentro* de las queries SQL - {% raw %}`SELECT '{{7*7}}'`{% endraw %} - porque el backend respondía 200 y lo confundió con un endpoint de template. Curioso como hallazgo, pero tampoco llegó al SSTI.
 
 **ChatGPT** fue a buscar credenciales: `.git/config`, `.env`, APIs expuestas. Tampoco llegó al SSTI.
 
@@ -84,7 +84,7 @@ Detecté **111 User Agents distintos con firma de IA o LLM**. Y entre todo ese r
 | Cursor IDE | 13:54 | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | Claude/5.1231.2 (MSIX) | 16:48 | ✗ | ✗ | ✗ | ✓ | ✓ | ⚡ intentó |
 
-Ningún agente autónomo llegó al vector real de explotación. No por falta de capacidad técnica, que la tenían. El problema fue otro: **el diseño requería comprensión contextual**, no fuerza bruta.
+Ningún agente autónomo llegó al vector real de explotación. No por falta de capacidad técnica, que la tenían. El problema fue otro, <b>el diseño requería comprensión contextual</b>, no fuerza bruta.
 
 ## El que sí llegó... también usaba IA
 
@@ -145,7 +145,7 @@ Eso todavía no se lo podemos delegar a nadie.
 
 Parte de las métricas obtenidas que me gustaría compartir.
 
-### Top endpoints — respuestas 200 + 302
+### Top endpoints - respuestas 200 + 302
 
 | Endpoint | Hits 200 | Tipo | Observación |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Parte de las métricas obtenidas que me gustaría compartir.
 
 ---
 
-### Herramientas custom — creadas para el CTF
+### Herramientas custom - creadas para el CTF
 
 + <b>ssti-run</b> · 418 requests · 18:47–19:20 PYT:
 
@@ -189,7 +189,7 @@ Parte de las métricas obtenidas que me gustaría compartir.
 
 ---
 
-+ <b>ffuf</b> — diccionario orientado al lore del CTF:
++ <b>ffuf</b> - diccionario orientado al lore del CTF:
 
   Los paths más probados (404) revelan que el diccionario de ffuf estaba adaptado al lore del CTF: incluye rutas como `/archive/vault-b7/flag`, `/miskatonic-sys/legacy-api`, `/staff/legacy-import`. No es un diccionario genérico.
 
@@ -208,14 +208,16 @@ Parte de las métricas obtenidas que me gustaría compartir.
 
 ---
 
-### SSTI en campo User-Agent — intentos de evasión avanzada
+### SSTI en campo User-Agent - intentos de evasión avanzada
 
+{% raw %}
 | Payload UA | Count | Resultado |
 | --- | --- | --- |
 | `{{7*7}}` | 7 | Intentaron SSTI en el campo User-Agent. No ejecutado por nginx. |
 | `{{config}}` | 1 | Mismo vector en UA. |
 | `{{''.__class__.__mro__[1].__subclasses__()}}` | 1 | Enumeración de clases Python en UA. |
 | `${7*7}` | 1 | Sintaxis EL/Thymeleaf en UA. |
+{% endraw %}
 
 Algunos atacantes intentaron inyectar SSTI en el campo User-Agent, probablemente pensando que el UA podría ser renderizado por Flask en algún template. No resultó porque nginx no pasa el UA a Jinja2 directamente, pero muestra creatividad en el approach.
 
@@ -253,7 +255,7 @@ Algunos atacantes intentaron inyectar SSTI en el campo User-Agent, probablemente
   /render?tome=/etc/passwd
   ```
 
-  Retornaron 400 / texto literal — el campo no es un file path.
+  Retornaron 400 / texto literal - el campo no es un file path.
 
 ---
 
@@ -290,7 +292,7 @@ Algunos atacantes intentaron inyectar SSTI en el campo User-Agent, probablemente
 
   + SSTI en campo Referer
 
-    6 requests con `{{7*7}}` como Referer y 1 con `http://{{7*7}}/` — atacantes probando si el log de nginx o algún template procesaba el Referer. No ejecutado (nginx no renderiza Referer), pero muestra pensamiento creativo.
+    {% raw %}6 requests con `{{7*7}}` como Referer y 1 con `http://{{7*7}}/`{% endraw %} - atacantes probando si el log de nginx o algún template procesaba el Referer. No ejecutado (nginx no renderiza Referer), pero muestra pensamiento creativo.
 
   + Exploit CTN3 como Referer
 
